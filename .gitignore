@@ -1,0 +1,21 @@
+# ROS 2 / colcon generated files
+build/
+install/
+log/
+.colcon/
+# Runtime captures (historical tracked examples remain tracked)
+/captures/
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+# Local environment and editors
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.swp
+.DS_Store
