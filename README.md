@@ -4,7 +4,7 @@
 
 ### ASV-inspired Mobile Robot Simulation
 
-**Waypoint Navigation · Visual Feedback · Differential Drive**
+**Autonomous Navigation · Visual Feedback · Differential Drive**
 
 ![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros&logoColor=white)
 ![Gazebo](https://img.shields.io/badge/Gazebo-Sim-F58220)
@@ -14,7 +14,7 @@
 
 **Projek I | RET502 | Teknik Rekayasa Robotika | Politeknik Negeri Batam**
 
-[Overview](#overview) · [Architecture](#system-architecture) · [Installation](#installation) · [Results](#simulation-results) · [Documentation](#documentation)
+[Overview](#overview) · [Demo](#simulation-preview) · [Architecture](#system-architecture) · [Quick Start](#quick-start) · [Results](#simulation-results) · [Documentation](#documentation)
 
 </div>
 
@@ -26,7 +26,20 @@ Project praktikum Arsitektur Sistem Robot Cerdas ini mengimplementasikan simulas
 
 Target misi adalah melintasi arena dari start menuju finish, melewati koridor penanda merah dan hijau, serta mendeteksi dua balok biru dan satu balok hijau selama perjalanan.
 
-<p align="center"><img src="docs/images/gazebo-arena.png" alt="Arena simulasi Gazebo" width="680"></p>
+| 16 waypoint | 3 target balok | 3 package ROS 2 | Kamera RGB |
+|:---:|:---:|:---:|:---:|
+| Navigasi proporsional | 2 biru + 1 hijau | Deskripsi, navigasi, visi | HSV & visual feedback |
+
+## Simulation preview
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/images/gazebo-arena.png" alt="Arena simulasi Gazebo" width="100%"><br><b>Gazebo — Arena dan robot</b></td>
+<td width="50%" align="center"><img src="docs/images/gazebo-rviz.png" alt="Gazebo dan RViz dengan vision debug" width="100%"><br><b>RViz — Pose dan deteksi visual</b></td>
+</tr>
+</table>
+
+<p align="center"><a href="https://drive.google.com/drive/folders/1b1bNxhKz12XJ2DTIfym-buLeKtnQc2hY?usp=sharing"><b>▶ Video demonstrasi & dokumentasi kelompok</b></a></p>
 
 ### Main features
 
@@ -45,7 +58,7 @@ flowchart TD
     G <--> D[diff_drive_controller / gz_ros2_control]
     D -->|/odom| P[pose_estimate]
     P -->|/robot_pose| W[waypoint_navigation]
-    P --> C[controller]
+    P -->|/robot_pose| C[controller]
     W -->|/target_path| C
     B -->|/camera/image_raw| V[vision_node]
     V -->|/vision/bbox_center| C
@@ -95,6 +108,20 @@ RE502-ATS-Arsitektur-Sistem-Robot-Cerdas/
 └── README.md
 ```
 
+## Quick start
+
+Jika workspace sudah berhasil di-build dan ROS 2 Jazzy tersedia, jalankan:
+
+```bash
+cd ~/re502_ws
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+export ROS_DOMAIN_ID=42
+ros2 launch robot_navigation navigation.launch.py
+```
+
+Untuk instalasi baru, ikuti langkah di bawah.
+
 ## Installation
 
 ### Requirements
@@ -121,6 +148,8 @@ sudo apt install -y git python3-colcon-common-extensions python3-rosdep \
 ```
 
 ### Clone and build
+
+Gunakan workspace baru jika `re502_ws` sudah berisi package dengan nama yang sama. Contoh di bawah menggunakan `re502_ws` untuk instalasi baru.
 
 ```bash
 mkdir -p ~/re502_ws/src
@@ -211,7 +240,7 @@ Nilai berasal dari konfigurasi dan source code pada workspace praktikum, bukan p
 
 ## Simulation results
 
-<p align="center"><img src="docs/images/gazebo-rviz.png" width="900" alt="Gazebo dan RViz dengan vision debug"></p>
+Evaluasi fungsional berdasarkan log build, screenshot, video demonstrasi, dan source code praktikum.
 
 | Pengujian | Hasil |
 |---|---|
